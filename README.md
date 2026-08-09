@@ -62,13 +62,24 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-**3. Set your Gemini API key**
+**3. Set your API key and provider**
 
-Add your key to the `.env` file:
+Add the following to the `.env` file:
 
 ```
+# Choose provider: 'gemini' or 'ollama'
+LLM_PROVIDER=gemini
+
+# Gemini (required if using Gemini)
 GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.5-flash
+
+# Ollama (required if using Ollama — must have Ollama running locally)
+OLLAMA_MODEL=qwen2.5-coder:7b
+OLLAMA_URL=http://localhost:11434
 ```
+
+To switch between Gemini and your local Ollama model, just change `LLM_PROVIDER` — no code changes needed.
 
 ---
 

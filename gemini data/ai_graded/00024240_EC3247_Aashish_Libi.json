@@ -1,0 +1,43 @@
+{
+  "student_id": "00024240",
+  "student_name": "Aashish Libi",
+  "course_code": "EC3247",
+  "assignment_title": "Architecture report",
+  "lecturer_comment": "References lack detail and formatting needs correction.",
+  "total_marks": "43/50",
+  "weight_percent": 20.0,
+  "criteria": {
+    "Executive Summary": {
+      "marks": "5/5",
+      "justification": "The Executive Summary on page 3 provides a clear overview of the problem, the proposed cloud solution, and the expected outcomes."
+    },
+    "Problem Statement": {
+      "marks": "5/5",
+      "justification": "The Problem Statement on page 4 clearly identifies key challenges such as Urgency, Strategic Priority, Customer Satisfaction, and Operational Efficiency with supporting details."
+    },
+    "Benefits": {
+      "marks": "5/5",
+      "justification": "The Benefits section on page 5 lists measurable benefits like 99.9% availability and 20% cost savings, covering scalability, reliability, cost, security, and user experience."
+    },
+    "Proposed Cloud Solution": {
+      "marks": "10/10",
+      "justification": "All three sub-sections are present and well-detailed, including a phased Implementation plan (pages 6-7), Team Qualifications with roles and certifications (page 8), and a Schedule and Milestones table (page 8)."
+    },
+    "Roles and Responsibilities": {
+      "marks": "5/5",
+      "justification": "The Roles and Responsibilities table on page 9 clearly separates tasks between Rara Labs Pvt. Ltd. and Nilai University across the project lifecycle."
+    },
+    "Pricing Estimate": {
+      "marks": "5/5",
+      "justification": "The Pricing Estimate on page 10 includes an itemized cost breakdown, a payment schedule, and legal considerations (page 11) such as data privacy and SLAs."
+    },
+    "References and Case Studies": {
+      "marks": "1/5",
+      "justification": "The 'References and case Studies' section on page 12 only lists three project titles without detailed scope, outcomes, or proper citation format for references."
+    },
+    "Formatting": {
+      "marks": "7/10",
+      "justification": "The document uses Times New Roman font and right-aligned page numbers, but the text is left-aligned instead of justified, and uses single line spacing instead of 1.5 line spacing."
+    }
+  }
+}
