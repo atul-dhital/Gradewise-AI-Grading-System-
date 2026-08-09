@@ -1,0 +1,24 @@
+# ── Secrets ───────────────────────────────────────────────────────
+.env
+
+# ── Virtual environment ────────────────────────────────────────────
+.venv/
+
+# ── PDF files (student submissions, graded copies) ─────────────────
+data/graded_pdfs/*.pdf
+data/ungraded_pdfs/*.pdf
+data/finalized_pdfs/*.pdf
+
+# ── Generated data (extracted marks, AI grades) ────────────────────
+data/extracted/*.json
+data/ai_graded/*.json
+data/analysis/
+
+# ── Python cache ───────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+
+# ── OS noise ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
