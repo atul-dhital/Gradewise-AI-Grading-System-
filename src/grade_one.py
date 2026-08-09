@@ -1,30 +1,29 @@
 """
 grade_one.py
-Grades a single ungraded PDF using few-shot learning with Gemini.
+Grades a single ungraded PDF using few-shot learning.
+Uses whichever LLM provider is set in .env (LLM_PROVIDER=gemini|ollama).
+
 The AI replicates the human marker's grading style by seeing:
-  1. The marking rubric
-  2. The marker's statistical profile (harshness/leniency per criterion)
-  3. 3 dynamically selected example PDFs paired with the marker's actual grades
-     (one high scorer, one low scorer, one mid scorer — for maximum variety)
+  1. The marking rubric + statistical marker profile (prompts/grade.txt)
+  2. 3 dynamically selected example PDFs paired with the marker's actual grades
+     (one low scorer, one mid scorer, one high scorer — for maximum variety)
 """
 
 import json
-import os
 import re
 from pathlib import Path
-from google import genai
-from google.genai import types
 from dotenv import load_dotenv
+from llm_client import get_client
 
 load_dotenv()
 
 # ── Configuration ────────────────────────────────────────────────
 
-EXTRACTED_DIR  = "data/extracted"
-GRADED_PDF_DIR = "data/graded_pdfs"
+EXTRACTED_DIR       = "data/extracted"
+GRADED_PDF_DIR      = "data/graded_pdfs"
 GRADING_PROMPT_FILE = "prompts/grade.txt"
-OUTPUT_DIR = "data/ai_graded"
-FEW_SHOT_COUNT = 3   # how many examples to send to the AI
+OUTPUT_DIR          = "data/ai_graded"
+FEW_SHOT_COUNT      = 3
 
 CRITERIA = [
     "Executive Summary",
@@ -43,104 +42,62 @@ CRITERIA = [
 def select_few_shot_examples(exclude_stem: str = "") -> list[dict]:
     """
     Dynamically pick FEW_SHOT_COUNT examples from data/extracted/ that
-    show the most variety: one high scorer, one low scorer, one mid scorer.
-
-    For each JSON we need a matching PDF in data/graded_pdfs/.
-    The exclude_stem arg skips the PDF being graded (avoid self-reference).
-
-    Returns a list of dicts: [{"pdf": ..., "json": ...}, ...]
+    show the most variety: one low scorer, one mid scorer, one high scorer.
+    Skips the PDF being graded (exclude_stem) to avoid self-reference.
     """
-    extracted_dir = Path(EXTRACTED_DIR)
+    extracted_dir  = Path(EXTRACTED_DIR)
     graded_pdf_dir = Path(GRADED_PDF_DIR)
 
-    # Build list of (total_score, json_path, pdf_path) for valid pairs
     candidates = []
     for json_path in extracted_dir.glob("*.json"):
         if json_path.stem == exclude_stem:
             continue
 
-        # Find matching PDF
         pdf_path = graded_pdf_dir / f"{json_path.stem}.pdf"
         if not pdf_path.exists():
-            continue  # no PDF counterpart — skip
+            continue
 
-        # Compute total awarded marks from JSON — skip if no marks recorded
         try:
-            data = json.loads(json_path.read_text(encoding="utf-8"))
+            data    = json.loads(json_path.read_text(encoding="utf-8"))
             awarded = [
                 c["awarded_marks"]
                 for c in data.get("criteria", [])
                 if c.get("awarded_marks") is not None and c.get("awarded_marks") != -1
             ]
             if not awarded:
-                continue  # all marks are null — not useful as an example
-            total = sum(awarded)
-            candidates.append((total, json_path, pdf_path))
+                continue
+            candidates.append((sum(awarded), json_path, pdf_path))
         except Exception:
-            continue  # malformed JSON — skip
+            continue
 
     if not candidates:
         raise RuntimeError(
-            f"No valid few-shot candidates found in {EXTRACTED_DIR}. "
+            f"No valid few-shot candidates in {EXTRACTED_DIR}. "
             "Run extract_all.py first."
         )
 
-    # Sort by total score ascending
     candidates.sort(key=lambda x: x[0])
 
-    # Pick spread: lowest, highest, and the one closest to the median
     if len(candidates) <= FEW_SHOT_COUNT:
         selected = candidates
     else:
-        low   = candidates[0]
-        high  = candidates[-1]
-        mid   = candidates[len(candidates) // 2]
-        selected = [low, mid, high]
-
-    examples = [
-        {"pdf": str(pdf), "json": str(js)}
-        for _, js, pdf in selected
-    ]
+        selected = [candidates[0], candidates[len(candidates) // 2], candidates[-1]]
 
     print(f"  📊 Few-shot examples selected (low → mid → high):")
-    for _, js, _ in selected:
-        score = next(t for t, j, _ in candidates if j == js)
+    for score, js, _ in selected:
         print(f"     {js.stem}  [{score:.0f}/50]")
 
-    return examples
-
-
-# ── Build few-shot request contents ─────────────────────────────
-
-def build_few_shot_contents(client: genai.Client, exclude_stem: str = "") -> list:
-    """
-    Upload example PDFs and pair each with its graded JSON.
-    Format sent to Gemini: [pdf1, "This was graded as:", json1, pdf2, ...]
-    Examples are chosen dynamically to cover low/mid/high scores.
-    """
-    examples = select_few_shot_examples(exclude_stem=exclude_stem)
-    contents = []
-    for example in examples:
-        pdf_path = example["pdf"]
-        json_path = example["json"]
-
-        uploaded = client.files.upload(file=pdf_path)
-        contents.append(uploaded)
-        contents.append("This copy was graded as:")
-        with open(json_path, "r", encoding="utf-8") as f:
-            contents.append(json.dumps(json.load(f), indent=2))
-
-    return contents
+    return [{"pdf": str(pdf), "json": str(js)} for _, js, pdf in selected]
 
 
 # ── Load grading prompt ──────────────────────────────────────────
 
 def load_grading_prompt() -> str:
     """Load the grading prompt (rubric + marker profile) from file."""
-    prompt_path = Path(GRADING_PROMPT_FILE)
-    if not prompt_path.exists():
+    path = Path(GRADING_PROMPT_FILE)
+    if not path.exists():
         raise FileNotFoundError(f"Grading prompt not found: {GRADING_PROMPT_FILE}")
-    return prompt_path.read_text(encoding="utf-8")
+    return path.read_text(encoding="utf-8")
 
 
 # ── Validate graded output ───────────────────────────────────────
@@ -160,7 +117,6 @@ def validate_graded_output(data: dict) -> None:
     for name in CRITERIA:
         if name not in criteria:
             raise ValueError(f"Missing criterion: '{name}'")
-
         entry = criteria[name]
         if not isinstance(entry, dict):
             raise ValueError(f"Criterion '{name}' must be a dict")
@@ -196,32 +152,26 @@ def grade_one(pdf_path: str) -> dict:
 
     Raises:
         FileNotFoundError: If the PDF doesn't exist.
-        ValueError: If the AI response can't be parsed or validated after 2 attempts.
+        ValueError: If the response can't be parsed/validated after 2 attempts.
     """
     if not Path(pdf_path).exists():
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
 
-    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    client   = get_client()
+    examples = select_few_shot_examples(exclude_stem=Path(pdf_path).stem)
+    prompt   = load_grading_prompt()
 
     print(f"📄 Grading: {pdf_path}")
-    print("📚 Building few-shot examples...")
-    contents = build_few_shot_contents(client, exclude_stem=Path(pdf_path).stem)
+    print("🤖 Calling LLM...")
 
-    print("📤 Uploading new PDF...")
-    contents.append(client.files.upload(file=pdf_path))
-
-    print("📋 Loading grading prompt...")
-    contents.append(load_grading_prompt())
-
-    print("🤖 Calling Gemini...")
     for attempt in range(2):
         try:
-            response = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=contents,
-                config=types.GenerateContentConfig(temperature=0.7),
+            raw = client.generate_with_examples(
+                examples=examples,
+                new_pdf_path=pdf_path,
+                prompt=prompt,
             )
-            raw = response.text.strip()
+            # Strip fences just in case (client does this too, belt-and-suspenders)
             if raw.startswith("```"):
                 raw = re.sub(r"^```(?:json)?\n?", "", raw)
                 raw = re.sub(r"\n?```$", "", raw)
@@ -236,7 +186,7 @@ def grade_one(pdf_path: str) -> dict:
             if attempt == 1:
                 raise ValueError(f"Grading failed after 2 attempts: {e}") from e
 
-    return {}  # unreachable, satisfies type checkers
+    return {}
 
 
 # ── Entry point ──────────────────────────────────────────────────
@@ -250,7 +200,7 @@ if __name__ == "__main__":
     pdf = sys.argv[1]
     try:
         result = grade_one(pdf)
-        out = save_graded_output(result, pdf)
+        out    = save_graded_output(result, pdf)
         print(f"\n✨ Done! Saved to: {out}")
     except Exception as e:
         import traceback

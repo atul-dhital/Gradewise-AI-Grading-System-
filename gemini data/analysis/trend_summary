@@ -1,0 +1,26 @@
+
+=== HARSHNESS / LENIENCY BY CRITERION ===
+Criterion                         Mean%  StdDev
+--------------------------------------------------
+References and Case Studies       32.3%   20.9%
+Formatting                        74.6%   25.7%
+Proposed Cloud Solution           97.1%    7.6%
+Benefits                         100.0%    0.0%
+Pricing Estimate                 100.0%    0.0%
+Executive Summary                100.0%    0.0%
+Problem Statement                100.0%    0.0%
+Proposed cloud Solution          100.0%    0.0%
+Roles and Responsibilities       100.0%    0.0%
+
+Strictest on:      References and Case Studies (32.3%)
+Most generous on:  Benefits (100.0%)
+
+=== TOTAL SCORE DISTRIBUTION ===
+Students graded: 13
+Mean total:      43.9 / 50
+Lowest:          40.0
+Highest:         48.0
+Std dev:         2.8
+
+=== ROUNDING HABITS ===
+Whole-number marks: 100% of all marks

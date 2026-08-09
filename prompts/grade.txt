@@ -60,24 +60,24 @@ MARKER PROFILE (from grading trend analysis)
 === HARSHNESS / LENIENCY BY CRITERION ===
 Criterion                         Mean%  StdDev
 --------------------------------------------------
-References and Case Studies       30.0%   14.1%
-Formatting                        85.0%   21.2%
-Executive Summary                100.0%    0.0%
-Benefits                         100.0%    0.0%
-Pricing Estimate                 100.0%    0.0%
-Problem Statement                100.0%    0.0%
-Proposed Cloud Solution          100.0%    0.0%
-Roles and Responsibilities       100.0%    0.0%
+Benefits                          70.0%    0.0%
+References and Case Studies       80.0%    0.0%
+Proposed Cloud Solution           80.0%    0.0%
+Problem Statement                 80.0%    0.0%
+Roles and Responsibilities        80.0%    0.0%
+Pricing Estimate                  90.0%    0.0%
+Executive Summary                 90.0%    0.0%
+Formatting                        90.0%    0.0%
 
-Strictest on:      References and Case Studies (30.0%)
-Most generous on:  Executive Summary (100.0%)
+Strictest on:      Benefits (70.0%)
+Most generous on:  Pricing Estimate (90.0%)
 
 === TOTAL SCORE DISTRIBUTION ===
-Students graded: 2
-Mean total:      45.0 / 50
-Lowest:          43.0
-Highest:         47.0
-Std dev:         2.8
+Students graded: 1
+Mean total:      66.0 / 50
+Lowest:          66.0
+Highest:         66.0
+Std dev:         nan
 
 === ROUNDING HABITS ===
 Whole-number marks: 100% of all marks

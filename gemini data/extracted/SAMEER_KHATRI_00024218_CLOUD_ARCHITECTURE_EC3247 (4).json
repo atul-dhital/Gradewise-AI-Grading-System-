@@ -1,0 +1,68 @@
+{
+    "student_id": "00024218",
+    "student_name": "Sameer Khatri",
+    "course_code": "EC3247",
+    "assignment_title": "Architecture Report",
+    "lecturer_comment": "Good Submission",
+    "total_max": 50.0,
+    "total_awarded": 47.0,
+    "weight_percent": 20.0,
+    "criteria": [
+        {
+            "name": "Executive Summary",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Problem Statement",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Benefits",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Proposed Cloud Solution",
+            "max_marks": 10.0,
+            "awarded_marks": 10.0,
+            "sub_items": [
+                "Implementation",
+                "Team Qualifications",
+                "Schedule and Milestones"
+            ]
+        },
+        {
+            "name": "Roles and Responsibilities",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Pricing Estimate",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": [
+                "Cost",
+                "Payment Schedule",
+                "Legal Matters"
+            ]
+        },
+        {
+            "name": "References and Case Studies",
+            "max_marks": 5.0,
+            "awarded_marks": 2.0,
+            "sub_items": []
+        },
+        {
+            "name": "Formatting",
+            "max_marks": 10.0,
+            "awarded_marks": 10.0,
+            "sub_items": []
+        }
+    ]
+}

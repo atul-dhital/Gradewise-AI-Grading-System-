@@ -1,0 +1,68 @@
+{
+    "student_id": "00024092",
+    "student_name": "Sagar tamatta",
+    "course_code": "EC3247",
+    "assignment_title": "Architecture Report",
+    "lecturer_comment": "References and formatting issues",
+    "total_max": 50.0,
+    "total_awarded": 43.0,
+    "weight_percent": 20.0,
+    "criteria": [
+        {
+            "name": "Executive Summary",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Problem Statement",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Benefits",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Proposed cloud Solution",
+            "max_marks": 10.0,
+            "awarded_marks": 10.0,
+            "sub_items": [
+                "Implementation",
+                "Team Qualifications",
+                "Schedule and Milestones"
+            ]
+        },
+        {
+            "name": "Roles and Responsibilities",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": []
+        },
+        {
+            "name": "Pricing Estimate",
+            "max_marks": 5.0,
+            "awarded_marks": 5.0,
+            "sub_items": [
+                "Cost",
+                "Payment Schedule",
+                "Legal Matters"
+            ]
+        },
+        {
+            "name": "References and Case Studies",
+            "max_marks": 5.0,
+            "awarded_marks": 1.0,
+            "sub_items": []
+        },
+        {
+            "name": "Formatting",
+            "max_marks": 10.0,
+            "awarded_marks": 7.0,
+            "sub_items": []
+        }
+    ]
+}
