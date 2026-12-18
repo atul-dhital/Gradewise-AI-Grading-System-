@@ -157,3 +157,5 @@ python src\finalize_pdf.py "data\ungraded_pdfs\StudentName.pdf"
 - The few-shot examples are selected dynamically — the AI always sees a low, mid, and high scorer from your extracted data. The more PDFs you extract, the better the selection.
 - The marker profile in `grade.txt` is only as good as the extracted data. Run `extract_all.py` fully before `analyze.py` for the most accurate stats.
 - PDFs must have a marking scheme table on the last page and a standard cover page for `finalize_pdf.py` to work correctly.
+
+**Last Updated:** 2026-12-18
