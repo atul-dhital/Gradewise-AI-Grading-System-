@@ -19,8 +19,8 @@ class GradedSheet(BaseModel):
 
     def validate_totals(self) -> str:
         marks = [c.awarded_marks for c in self.criteria]
-        if any(m is None for m in marks):
+        if self.total_awarded is None or any(m is None for m in marks):
             return "PARTIAL"        # only cover-page total available
-        if abs(sum(marks) - (self.total_awarded or 0)) < 0.01:
+        if abs(sum(marks) - self.total_awarded) < 0.01:
             return "OK"
         return "MISMATCH"    
